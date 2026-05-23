@@ -1,0 +1,16 @@
+# Strato / Apache — extensionless paths used by the Olphi Drive app
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Optional: force HTTPS (uncomment if Strato does not redirect globally)
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # /olphi-drive/priser -> /olphi-drive/priser/
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
+  RewriteRule ^(.+)$ $1/ [L,R=301]
+</IfModule>
